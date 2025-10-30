@@ -4,41 +4,36 @@
 <body style="background-color: #F8E8EE;">
     <div class="container text-center mt-5">
         <div class="card mx-auto" style="background-color: #FDCEDF; max-width: 500px;">
-            <div class="card-body">
-                <h2>Lista de Alimentos</h2>
-                <p>
-                    <strong></strong> {{ tmb }} kcal/día
-                </p>
-                <p>
-                    <strong>Gasto Energético Total (GET):</strong> {{ get }} kcal/día
-                </p>
-                
-            </div>
             <div class="card" style="width: 18rem;">
                 <div class="card-body">
                     <h5 class="card-title">Lista de Alimentos Clasificados</h5>
                     <p class="card-text">
-                        <table class="table">
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Alimento</th>
-                                        <th scope="col">Calorías Totales</th>
-                                        <th scope="col">Clasificación Principal</th>
-                                        <th scope="col">% Predominante</th>
-                                        <th scope="col">Grasa (g)</th>
-                                        <th scope="col">Proteínas (g)</th>
-                                        <th scope="col">Carbs (g)</th>
-                                    </tr>
-                                </thead>
-                            <tbody>
+                        {% if alimentos %}
+                        <table>
+                            <thead class="table-light">
                                 <tr>
-                                    <th scope="row">1</th>
-                                    <td>Mark</td>
-                                    <td>Otto</td>
-                                    <td>@mdo</td>
+                                    <th>Nombre</th>
+                                    <th>Grasas (g)</th>
+                                    <th>Proteínas (g)</th>
+                                    <th>Carbohidratos (g)</th>
+                                    <th>Calorías Totales</th>
+                                    <th>Clasificación</th>
                                 </tr>
+                            </thead>
+                            <tbody>
+                                {% for alimento in alimentos %}
+                                <tr>
+                                    <td>{{ alimento.nombre }}</td>
+                                    <td>{{ alimento.grasas }}</td>
+                                    <td>{{ alimento.proteinas }}</td>
+                                    <td>{{ alimento.carbohidratos }}</td>
+                                    <td>{{ alimento.total_calorias | round(2) }}</td>
+                                    <td><strong>{{ alimento.clasificacion }}</strong></td>
+                                </tr>
+                                {% endfor %}
                             </tbody>
                         </table>
+                        {% endif %}
                     </p>
                     <a href="{{ url_for('form') }}" class="btn btn-light mt-3">
                         Volver al Clasificador

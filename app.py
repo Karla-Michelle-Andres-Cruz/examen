@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, session
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'TIAMIOSSOTT12'
@@ -27,6 +27,13 @@ def lista():
         grasasT = grasas * 9
         proteT = proteinas * 4
         carboT = carbohidratos * 4
+        
+        alimento = {
+            'nombre': nombre,
+            'grasas': grasas,
+            'proteinas': proteinas,
+            'carbohidratos': carbohidratos
+        }
         
         return render_template("clasificar.html", grasasT, proteT, carboT, nombre)
         
