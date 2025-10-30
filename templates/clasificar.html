@@ -1,0 +1,52 @@
+{% extends "index.html" %}
+{% block content %}
+
+<body style="background-color: #F8E8EE;">
+    <div class="container text-center mt-5">
+        <div class="card mx-auto" style="background-color: #FDCEDF; max-width: 500px;">
+            <div class="card-body">
+                <h2>Lista de Alimentos</h2>
+                <p>
+                    <strong></strong> {{ tmb }} kcal/día
+                </p>
+                <p>
+                    <strong>Gasto Energético Total (GET):</strong> {{ get }} kcal/día
+                </p>
+                
+            </div>
+            <div class="card" style="width: 18rem;">
+                <div class="card-body">
+                    <h5 class="card-title">Lista de Alimentos Clasificados</h5>
+                    <p class="card-text">
+                        <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Alimento</th>
+                                        <th scope="col">Calorías Totales</th>
+                                        <th scope="col">Clasificación Principal</th>
+                                        <th scope="col">% Predominante</th>
+                                        <th scope="col">Grasa (g)</th>
+                                        <th scope="col">Proteínas (g)</th>
+                                        <th scope="col">Carbs (g)</th>
+                                    </tr>
+                                </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">1</th>
+                                    <td>Mark</td>
+                                    <td>Otto</td>
+                                    <td>@mdo</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </p>
+                    <a href="{{ url_for('form') }}" class="btn btn-light mt-3">
+                        Volver al Clasificador
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+{% endblock %}
